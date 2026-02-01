@@ -1,0 +1,105 @@
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(45deg,#ff9a9e,#fad0c4);
+  font-family:sans-serif;
+  text-align:center;
+  overflow:hidden;
+  color:white;
+}
+
+input{ display:none; }
+
+.wrap{ position:relative; }
+
+h1{
+  font-size:42px;
+  margin-bottom:80px;
+}
+
+/* STAGE */
+.stage{
+  position:relative;
+  width:650px;
+  height:250px;
+  margin:auto;
+}
+
+/* YES */
+.yes{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(1);
+  padding:20px 60px;
+  border-radius:50px;
+  background:white;
+  color:#ff4e50;
+  font-size:28px;
+  z-index:5;
+  transition:0.4s ease;
+  cursor:pointer;
+}
+
+/* NO buttons (only one visible each time) */
+.no{
+  position:absolute;
+  padding:20px 60px;
+  border-radius:50px;
+  background:#222;
+  font-size:26px;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transition:0.4s ease;
+}
+
+/* Positions */
+.step0{ top:50%; left:20%; transform:translate(-50%,-50%); }
+.step1{ top:20%; left:80%; transform:translate(-50%,-50%); }
+.step2{ top:80%; left:30%; transform:translate(-50%,-50%); }
+.step3{ top:10%; left:10%; transform:translate(-50%,-50%); }
+.step4{ top:85%; left:85%; transform:translate(-50%,-50%); }
+
+/* Show correct NO each step */
+#s0:checked ~ .wrap .step0{ opacity:1; pointer-events:auto; }
+#s1:checked ~ .wrap .step1{ opacity:1; pointer-events:auto; }
+#s2:checked ~ .wrap .step2{ opacity:1; pointer-events:auto; }
+#s3:checked ~ .wrap .step3{ opacity:1; pointer-events:auto; }
+#s4:checked ~ .wrap .step4{ opacity:1; pointer-events:auto; }
+
+/* Grow YES */
+#s1:checked ~ .wrap .yes{ transform:translate(-50%,-50%) scale(1.5); }
+#s2:checked ~ .wrap .yes{ transform:translate(-50%,-50%) scale(2); }
+#s3:checked ~ .wrap .yes{ transform:translate(-50%,-50%) scale(2.7); }
+#s4:checked ~ .wrap .yes{ transform:translate(-50%,-50%) scale(3.4); }
+
+/* Messages */
+.msg{ display:none; margin-top:40px; font-size:24px; }
+#s1:checked ~ .wrap .m1{ display:block; }
+#s2:checked ~ .wrap .m2{ display:block; }
+#s3:checked ~ .wrap .m3{ display:block; }
+#s4:checked ~ .wrap .m4{ display:block; }
+
+/* YES SCREEN */
+.celebrate{
+  position:fixed;
+  inset:0;
+  background:#ff4e50;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  visibility:hidden;
+}
+
+#yes:checked ~ .celebrate{ visibility:visible; }
+#yes:checked ~ .wrap{ visibility:hidden; }
+
+img{
+  width:240px;
+  margin-bottom:20px;
+}
